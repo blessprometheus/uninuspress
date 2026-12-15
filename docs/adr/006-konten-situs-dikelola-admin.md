@@ -13,13 +13,16 @@ ini untuk role **ADMIN** yang sudah ada.
 - Tabel `site_contents` (`key` unik, `value` jsonb, `updated_by`, timestamps)
   untuk konten singleton: hero, daftar layanan, langkah, statistik, paket
   penerbitan (daftar + fitur), halaman Tentang, kontak.
-- Tabel `team_members` (nama, jabatan, foto di storage S3, `sort_order`,
-  `is_active`) untuk Tim Redaksi karena butuh foto & urutan.
+- Tim Redaksi disimpan sebagai daftar di `site_contents` (`about.team`: nama +
+  jabatan, urutan bisa diatur). **Foto anggota belum didukung** (avatar inisial);
+  ditambahkan nanti bila diperlukan.
 - `key` dibatasi whitelist di backend; tiap key punya aturan validasi sendiri
   (panjang, tipe, jumlah item). Hanya teks polos — **tidak ada HTML**, dirender
   sebagai teks di frontend (anti-XSS).
 - Endpoint publik read-only `GET /api/content` (di-cache); admin menulis lewat
   `PUT /api/admin/content/{key}` dan CRUD `/api/admin/team-members`.
+- Validasi: whitelist key + aturan struktur umum (maks. 50 item, kedalaman 4,
+  2000 karakter per teks, tanpa tag HTML), bukan skema per key.
 - Frontend publik mengambil konten dari API dan **selalu punya fallback ke
   teks bawaan** (isi hardcoded saat ini) agar situs tidak kosong bila API
   gagal atau konten belum diisi.

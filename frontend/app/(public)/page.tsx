@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import SectionHeading from "@/components/SectionHeading";
+import { getSiteContent } from "@/lib/siteContent.server";
 
 export const metadata: Metadata = {
   title: "Beranda | UNINUS Press",
@@ -8,53 +9,13 @@ export const metadata: Metadata = {
     "UNINUS Press melayani pengajuan penerbitan buku bagi dosen, peneliti, mahasiswa, dan masyarakat umum dengan proses yang transparan.",
 };
 
-const services = [
-  {
-    icon: "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
-    title: "Pengajuan Naskah",
-    desc: "Ajukan naskah buku Anda secara online, pantau statusnya kapan saja dari dashboard.",
-  },
-  {
-    icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
-    title: "Verifikasi Dokumen",
-    desc: "Kelengkapan dokumen diverifikasi admin secara transparan, dengan catatan bila perlu revisi.",
-  },
-  {
-    icon: "M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zm12 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z",
-    title: "Layouting & Desain",
-    desc: "Pelaksana menata letak dan desain hingga menghasilkan PDF serta Word final siap terbit.",
-  },
-  {
-    icon: "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z",
-    title: "Perpusnas & ISBN",
-    desc: "Naskah diusulkan ke Perpustakaan Nasional untuk penetapan ISBN dan registrasi nasional.",
-  },
-  {
-    icon: "M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4",
-    title: "Monitoring Transparan",
-    desc: "Setiap tahap tercatat dalam riwayat status dan notifikasi, sehingga proses dapat dipantau.",
-  },
-  {
-    icon: "M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12",
-    title: "Dokumen Aman",
-    desc: "Naskah Anda tersimpan terenkripsi dan hanya dapat diakses pihak yang berwenang.",
-  },
-];
-
-const benefits = [
-  { title: "Layanan Terpadu", desc: "Satu pintu untuk seluruh proses penerbitan, dari verifikasi hingga distribusi." },
-  { title: "Editor & Layouter Profesional", desc: "Tim editor dan layouter berpengalaman untuk hasil naskah yang siap terbit." },
-  { title: "Hemat Waktu", desc: "Alur online yang efisien memangkas waktu penerbitan tanpa bolak-balik berkas." },
-  { title: "Format Digital & Cetak", desc: "Dukungan format buku digital dan/atau cetak sesuai kebutuhan penulis." },
-  { title: "Royalti Transparan", desc: "Sistem bagi hasil yang jelas untuk setiap judul yang terbit." },
-  { title: "Pendampingan Penulis", desc: "Tim kami memandu setiap tahap hingga buku Anda resmi terbit." },
-];
-
-const steps = [
-  { no: "01", title: "Ajukan Naskah", desc: "Daftar, lengkapi dokumen, dan bayar biaya penerbitan di awal." },
-  { no: "02", title: "Verifikasi & Review", desc: "Admin lalu pelaksana meninjau naskah dan memberi catatan bila perlu." },
-  { no: "03", title: "Layouting", desc: "Pelaksana menata naskah menjadi PDF dan Word final yang rapi." },
-  { no: "04", title: "Perpusnas & Terbit", desc: "Usulan ke Perpusnas, penetapan ISBN, lalu buku siap didistribusikan." },
+const SERVICE_ICONS = [
+  "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
+  "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
+  "M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zm12 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z",
+  "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z",
+  "M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4",
+  "M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12",
 ];
 
 const books = [
@@ -66,45 +27,15 @@ const books = [
   { title: "Sejarah Peradaban Islam", author: "Dr. Hasan Basri, M.A.", year: 2023, color: "#2e7d4f", h: 188 },
 ];
 
-const stats = [
-  { value: "500+", label: "Judul Terbit" },
-  { value: "300+", label: "Penulis" },
-  { value: "10+", label: "Tahun Berkarya" },
-  { value: "100%", label: "Proses Transparan" },
-];
+export default async function Home() {
+  const c = await getSiteContent();
+  const hero = c["home.hero"];
+  const services = c["home.services"].map((x, i) => ({ ...x, icon: SERVICE_ICONS[i % SERVICE_ICONS.length] }));
+  const benefits = c["home.benefits"];
+  const steps = c["home.steps"];
+  const stats = c["home.stats"];
+  const packages = c.packages;
 
-const packages = [
-  {
-    name: "Dasar",
-    note: "Untuk naskah yang sudah rapi dan siap terbit.",
-    features: ["Pengurusan ISBN", "Layouting dasar", "1x revisi naskah"],
-    highlight: false,
-  },
-  {
-    name: "Standar",
-    note: "Paling banyak dipilih penulis pemula.",
-    features: [
-      "Semua fitur Dasar",
-      "Desain sampul depan & belakang",
-      "Editing & proofreading",
-      "Distribusi ke Katalog Buku",
-    ],
-    highlight: true,
-  },
-  {
-    name: "Premium",
-    note: "Pendampingan penuh hingga pemasaran.",
-    features: [
-      "Semua fitur Standar",
-      "Pemasaran prioritas",
-      "Format cetak & digital",
-      "Pendampingan khusus penulis",
-    ],
-    highlight: false,
-  },
-];
-
-export default function Home() {
   return (
     <>
       {/* HERO */}
@@ -113,17 +44,14 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-28">
           <div className="text-center lg:text-left">
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-uninus-yellow">
-              Penerbitan Buku UNINUS
+              {hero.eyebrow}
             </p>
             <h1 className="font-display mt-4 text-5xl font-semibold leading-[1.05] text-white sm:text-6xl">
-              Dari naskah menjadi buku,
-              <span className="text-uninus-yellow"> terbitan resmi.</span>
+              {hero.title1}
+              <span className="text-uninus-yellow"> {hero.title2}</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-              UNINUS Press melayani pengajuan penerbitan buku bagi dosen,
-              mahasiswa, peneliti, dan masyarakat umum. Pantau perjalanan
-              naskah Anda dari verifikasi hingga ISBN&mdash;semua tercatat
-              dan transparan.
+              {hero.body}
             </p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
               <Link

@@ -2,16 +2,19 @@
 
 use App\Http\Controllers\Api\Admin\AdminAccountController;
 use App\Http\Controllers\Api\Admin\AdminBookController;
+use App\Http\Controllers\Api\Admin\AdminContentController;
 use App\Http\Controllers\Api\Admin\AdminSubmissionController;
 use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\Auth\PasswordResetController;
 use App\Http\Controllers\Api\BookController;
+use App\Http\Controllers\Api\ContentController;
 use App\Http\Controllers\Api\Executors\ExecutorSubmissionController;
 use App\Http\Controllers\Api\Submissions\UserSubmissionController;
 use Illuminate\Support\Facades\Route;
 
 // Katalog Buku (publik)
+Route::get('content', [ContentController::class, 'index']);
 Route::get('books', [BookController::class, 'index']);
 Route::get('books/{slug}', [BookController::class, 'show']);
 
@@ -59,6 +62,10 @@ Route::middleware(['auth:sanctum', 'role:ADMIN'])->prefix('admin')->group(functi
     Route::post('users', [AdminAccountController::class, 'store']);
     Route::patch('users/{user}', [AdminAccountController::class, 'update']);
     Route::delete('users/{user}', [AdminAccountController::class, 'destroy']);
+
+    Route::get('content', [AdminContentController::class, 'index']);
+    Route::put('content/{key}', [AdminContentController::class, 'update']);
+    Route::delete('content/{key}', [AdminContentController::class, 'reset']);
 
     Route::get('books', [AdminBookController::class, 'index']);
     Route::post('books', [AdminBookController::class, 'store']);

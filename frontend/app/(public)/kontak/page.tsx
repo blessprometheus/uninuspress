@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactForm from "./ContactForm";
+import { getSiteContent } from "@/lib/siteContent.server";
 
 export const metadata: Metadata = {
   title: "Kontak",
@@ -8,7 +9,9 @@ export const metadata: Metadata = {
     "Hubungi UNINUS Press untuk konsultasi penerbitan buku. Alamat: Jl. Soekarno-Hatta No.530, Bandung. Email: press@uninus.ac.id.",
 };
 
-export default function KontakPage() {
+export default async function KontakPage() {
+  const c = await getSiteContent();
+  const items = c["contact.items"];
   return (
     <>
       <PageHero
@@ -23,12 +26,7 @@ export default function KontakPage() {
               Informasi Kontak
             </h2>
             <div className="mt-8 space-y-6">
-              {[
-                { label: "Alamat", value: "Jl. Soekarno-Hatta No.530, Bandung, Jawa Barat 40286" },
-                { label: "Email", value: "press@uninus.ac.id" },
-                { label: "Telepon / WhatsApp", value: "0811-2311-530" },
-                { label: "Jam Kerja", value: "Senin - Jumat, 08.00 - 16.00 WIB" },
-              ].map((item) => (
+              {items.map((item) => (
                 <div
                   key={item.label}
                   className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm"

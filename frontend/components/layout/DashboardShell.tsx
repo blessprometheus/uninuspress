@@ -52,6 +52,17 @@ const NAV: NavItem[] = [
     ),
   },
   {
+    href: "/dashboard/konten",
+    label: "Konten Situs",
+    desc: "Beranda, Tentang, Paket, Kontak",
+    roles: ["ADMIN"],
+    icon: (
+      <svg {...svgProps}>
+        <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+      </svg>
+    ),
+  },
+  {
     href: "/dashboard/pengguna",
     label: "Pengguna",
     desc: "Akun penulis, pelaksana, admin",
