@@ -18,6 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
         $middleware->throttleApi();
 
+        // API tidak punya halaman login: token tidak valid/kedaluwarsa harus 401 JSON,
+        // bukan redirect ke route 'login' yang tidak ada (500).
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/masuk');
+
         $middleware->alias([
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,

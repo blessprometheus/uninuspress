@@ -107,6 +107,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [persist],
   );
 
+  // Sesi dibersihkan otomatis bila server menjawab 401 (token kedaluwarsa).
+  useEffect(() => {
+    const onExpired = () => clearSession();
+    window.addEventListener("auth:expired", onExpired);
+    return () => window.removeEventListener("auth:expired", onExpired);
+  }, [clearSession]);
+
   const logout = useCallback(async () => {
     if (token) {
       try {

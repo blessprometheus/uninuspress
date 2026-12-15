@@ -43,6 +43,10 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
   const data = await res.json().catch(() => null);
 
   if (!res.ok) {
+    // Token kedaluwarsa/dicabut: beri tahu AuthContext agar sesi dibersihkan.
+    if (res.status === 401 && options.token && typeof window !== "undefined") {
+      window.dispatchEvent(new Event("auth:expired"));
+    }
     const message = data?.message ?? "Terjadi kesalahan pada server.";
     throw new ApiError(res.status, message, data?.errors);
   }
