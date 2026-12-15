@@ -1,6 +1,13 @@
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api";
 
+/**
+ * Penanda sesi login. Token asli ada di cookie HttpOnly (tidak terbaca JS);
+ * browser mengirimnya otomatis. Nilai ini hanya menandai "sudah login" agar
+ * komponen yang mengoper `token` tetap berfungsi.
+ */
+export const SESSION_TOKEN = "session";
+
 export class ApiError extends Error {
   status: number;
   errors?: Record<string, string[]>;
@@ -22,9 +29,7 @@ interface ApiOptions {
 
 export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
   const headers: Record<string, string> = {};
-  if (options.token) {
-    headers.Authorization = `Bearer ${options.token}`;
-  }
+  // Cookie sesi dikirim otomatis (same-origin); tidak ada token di JavaScript.
 
   let body: BodyInit | undefined;
   if (options.form) {
@@ -38,6 +43,7 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
     method: options.method ?? "GET",
     headers,
     body,
+    credentials: "same-origin",
   });
 
   const data = await res.json().catch(() => null);
@@ -60,11 +66,8 @@ export async function downloadFile(
   filename: string,
 ): Promise<void> {
   const headers: Record<string, string> = {};
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
 
-  const res = await fetch(`${API_URL}${path}`, { headers });
+  const res = await fetch(`${API_URL}${path}`, { headers, credentials: "same-origin" });
   if (!res.ok) {
     const data = await res.json().catch(() => null);
     throw new ApiError(res.status, data?.message ?? "Gagal mengunduh berkas.");
@@ -90,12 +93,9 @@ export async function openFileInNewTab(path: string, token: string | null): Prom
   const win = window.open("", "_blank");
 
   const headers: Record<string, string> = {};
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
 
   try {
-    const res = await fetch(`${API_URL}${path}`, { headers });
+    const res = await fetch(`${API_URL}${path}`, { headers, credentials: "same-origin" });
     if (!res.ok) {
       const data = await res.json().catch(() => null);
       throw new ApiError(res.status, data?.message ?? "Gagal membuka berkas.");

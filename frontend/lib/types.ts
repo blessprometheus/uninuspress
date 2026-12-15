@@ -12,7 +12,6 @@ export interface User {
 export interface AuthResponse {
   message: string;
   user: User;
-  token: string;
 }
 
 /** Response GET /auth/me. */

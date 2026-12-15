@@ -9,10 +9,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { api } from "@/lib/api";
+import { api, SESSION_TOKEN } from "@/lib/api";
 import type { AuthResponse, MeResponse, User } from "@/lib/types";
 
-const TOKEN_KEY = "uninus_press_token";
+// Token login ada di cookie HttpOnly. Yang disimpan di sini hanya profil (nama/role)
+// untuk tampilan cepat; otoritas tetap di server.
+const LEGACY_TOKEN_KEY = "uninus_press_token";
 const USER_KEY = "uninus_press_user";
 
 interface AuthContextValue {
@@ -48,29 +50,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
 
-  // Muat sesi dari localStorage saat mount.
-  useEffect(() => {
-    const storedToken = typeof window !== "undefined" ? window.localStorage.getItem(TOKEN_KEY) : null;
-    const storedUser = typeof window !== "undefined" ? window.localStorage.getItem(USER_KEY) : null;
-    if (storedToken && storedUser) {
-      setToken(storedToken);
-      setUser(parseUser(storedUser));
-    }
-    setReady(true);
-  }, []);
-
-  const persist = useCallback((tokenValue: string, userValue: User) => {
-    window.localStorage.setItem(TOKEN_KEY, tokenValue);
-    window.localStorage.setItem(USER_KEY, JSON.stringify(userValue));
-    setToken(tokenValue);
-    setUser(userValue);
-  }, []);
-
   const clearSession = useCallback(() => {
-    window.localStorage.removeItem(TOKEN_KEY);
     window.localStorage.removeItem(USER_KEY);
     setToken(null);
     setUser(null);
+  }, []);
+
+  // Muat profil tersimpan lalu verifikasi ke server (cookie HttpOnly dikirim otomatis).
+  useEffect(() => {
+    window.localStorage.removeItem(LEGACY_TOKEN_KEY); // bersihkan token lama (sebelum cookie)
+    const cached = parseUser(window.localStorage.getItem(USER_KEY));
+    if (!cached) {
+      setReady(true);
+      return;
+    }
+    setUser(cached);
+    setToken(SESSION_TOKEN);
+    setReady(true);
+    api<MeResponse>("/auth/me", { token: SESSION_TOKEN })
+      .then((res) => {
+        window.localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+        setUser(res.user);
+      })
+      .catch(() => clearSession());
+  }, [clearSession]);
+
+  const persist = useCallback((userValue: User) => {
+    window.localStorage.setItem(USER_KEY, JSON.stringify(userValue));
+    setToken(SESSION_TOKEN);
+    setUser(userValue);
   }, []);
 
   const login = useCallback(
@@ -79,7 +87,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         method: "POST",
         body: { email, password },
       });
-      persist(res.token, res.user);
+      persist(res.user);
     },
     [persist],
   );
@@ -102,7 +110,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           phone: phone || null,
         },
       });
-      persist(res.token, res.user);
+      persist(res.user);
     },
     [persist],
   );
@@ -129,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!token) return;
     try {
       const res = await api<MeResponse>("/auth/me", { token });
-      persist(token, res.user);
+      persist(res.user);
     } catch {
       clearSession();
     }

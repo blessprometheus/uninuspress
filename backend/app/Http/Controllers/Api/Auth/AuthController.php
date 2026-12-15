@@ -8,6 +8,7 @@ use App\Http\Requests\Api\Auth\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Http\Middleware\TokenFromCookie;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -29,8 +30,7 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Registrasi berhasil.',
             'user' => $this->userResource($user),
-            'token' => $token,
-        ], 201);
+        ], 201)->withCookie($this->sessionCookie($token));
     }
 
     public function login(LoginRequest $request): JsonResponse
@@ -54,8 +54,7 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Login berhasil.',
             'user' => $this->userResource($user),
-            'token' => $token,
-        ]);
+        ])->withCookie($this->sessionCookie($token));
     }
 
     public function logout(Request $request): JsonResponse
@@ -64,7 +63,7 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Logout berhasil.',
-        ]);
+        ])->withCookie(cookie()->forget(TokenFromCookie::COOKIE));
     }
 
     public function me(Request $request): JsonResponse
@@ -72,6 +71,22 @@ class AuthController extends Controller
         return response()->json([
             'user' => $this->userResource($request->user()),
         ]);
+    }
+
+    /** Cookie sesi: HttpOnly, SameSite=Lax (anti-CSRF), Secure bila APP_URL https. */
+    protected function sessionCookie(string $token): \Symfony\Component\HttpFoundation\Cookie
+    {
+        return cookie(
+            TokenFromCookie::COOKIE,
+            $token,
+            (int) config('sanctum.expiration', 720),
+            '/',
+            null,
+            str_starts_with((string) config('app.url'), 'https'),
+            true,
+            false,
+            'lax',
+        );
     }
 
     protected function userResource(User $user): array

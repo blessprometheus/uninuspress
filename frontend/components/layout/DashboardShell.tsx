@@ -110,6 +110,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const roles = user.roles as string[];
   const isStaff = hasRole("ADMIN") || hasRole("PELAKSANA");
   const items = NAV.filter((n) => n.roles.some((r) => roles.includes(r)));
+  const pageTitle = NAV.find((n) => (n.href === "/dashboard" ? pathname === n.href : pathname.startsWith(n.href)))?.label ?? "Dashboard";
 
   async function handleLogout() {
     await logout();
@@ -201,7 +202,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
                 <path d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <h1 className="font-display text-xl font-semibold text-ink">Dashboard</h1>
+            <h1 className="font-display text-xl font-semibold text-ink">{pageTitle}</h1>
           </div>
           <div className="flex items-center gap-3">
             <div className="hidden text-right leading-tight sm:block">
@@ -218,7 +219,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
-          <GreetingBanner name={user.name} role={roleLabel(roles)} />
+          {pathname === "/dashboard" && <GreetingBanner name={user.name} role={roleLabel(roles)} />}
           {children}
         </main>
       </div>

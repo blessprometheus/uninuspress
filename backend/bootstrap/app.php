@@ -22,6 +22,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // bukan redirect ke route 'login' yang tidak ada (500).
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/masuk');
 
+        $middleware->api(prepend: [\App\Http\Middleware\TokenFromCookie::class]);
+
         $middleware->alias([
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
