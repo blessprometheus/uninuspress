@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api, ApiError } from "@/lib/api";
 import type {
@@ -11,10 +10,8 @@ import type {
 import { STAGES } from "@/lib/types";
 import { stageLabel } from "@/lib/labels";
 import { useAuth } from "@/context/AuthContext";
-import CreatePelaksanaForm from "@/components/dashboard/CreatePelaksanaForm";
 import CreateSubmissionForm from "@/components/dashboard/CreateSubmissionForm";
 import UserSubmissionsTable from "@/components/dashboard/UserSubmissionsTable";
-import BookManager from "@/components/dashboard/BookManager";
 import NotificationsPanel from "@/components/dashboard/NotificationsPanel";
 import SubmissionCard from "@/components/dashboard/SubmissionCard";
 
@@ -42,8 +39,7 @@ function ListSkeleton({ rows = 3 }: { rows?: number }) {
 }
 
 export default function DashboardPage() {
-  const { user, token, ready, logout, hasRole } = useAuth();
-  const router = useRouter();
+  const { user, token, ready, hasRole } = useAuth();
 
   const [userSubmissions, setUserSubmissions] = useState<Submission[]>([]);
   const [adminSubmissions, setAdminSubmissions] = useState<Submission[]>([]);
@@ -153,17 +149,9 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!ready) return;
-    if (!user) {
-      router.replace("/masuk");
-      return;
-    }
+    if (!user) return;
     refresh();
-  }, [ready, user, router, refresh]);
-
-  async function handleLogout() {
-    await logout();
-    router.replace("/masuk");
-  }
+  }, [ready, user, refresh]);
 
   function updateStage(v: string) {
     setAdminStage(v);
@@ -189,15 +177,7 @@ export default function DashboardPage() {
     setAdminPage(1);
   }
 
-  if (!ready) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-24 text-center text-gray-500 sm:px-6">
-        Memeriksa sesi...
-      </div>
-    );
-  }
-
-  if (!user) return null;
+  if (!ready || !user) return null;
 
   const isAdmin = hasRole(ROLE_ADMIN);
   const isPelaksana = hasRole(ROLE_PELAKSANA);
@@ -210,29 +190,12 @@ export default function DashboardPage() {
       : userSubmissions;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl font-semibold text-ink">
-            Dashboard
-          </h1>
-          <p className="mt-1 text-sm text-gray-600">
-            Selamat datang kembali, {user.name}.
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <NotificationsPanel submissions={notifSubmissions} />
-          <button
-            type="button"
-            onClick={handleLogout}
-            className={`inline-flex min-h-[44px] items-center rounded-full border border-gray-300 px-5 py-2 text-sm font-semibold text-gray-700 transition-colors hover:border-red-300 hover:text-red-600 ${FOCUS_RING}`}
-          >
-            Keluar
-          </button>
-        </div>
+    <div>
+      <div className="flex justify-end">
+        <NotificationsPanel submissions={notifSubmissions} />
       </div>
 
-      <div className="mt-8 space-y-10">
+      <div className="mt-4 space-y-10">
         {isUser && (
           <section className="space-y-4">
             <div className="va-code-card p-4 rounded-lg mb-6 bg-blue-50 border border-blue-200">
@@ -302,44 +265,6 @@ export default function DashboardPage() {
                 ))}
               </div>
             )}
-          </section>
-        )}
-
-        {isAdmin && (
-          <section>
-            <h2 className="mb-4 font-display text-xl font-semibold text-ink">Manajemen Admin</h2>
-            <div className="grid gap-6 lg:grid-cols-2">
-              <CreatePelaksanaForm
-                token={token ?? ""}
-                onDone={() => {
-                  api<{ data: Pelaksana[] }>("/admin/pelaksana", { token })
-                    .then((res) => setPelaksana(res.data))
-                    .catch(() => undefined);
-                }}
-              />
-              <div className="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm">
-                <h3 className="font-display text-lg font-semibold text-ink">Daftar Pelaksana</h3>
-                {pelaksana.length === 0 ? (
-                  <p className="mt-2 text-xs text-gray-500">Belum ada pelaksana.</p>
-                ) : (
-                  <ul className="mt-3 space-y-2">
-                    {pelaksana.map((p) => (
-                      <li key={p.id} className="text-sm text-gray-700">
-                        <span className="font-semibold">{p.name}</span>{" "}
-                        <span className="text-gray-500">({p.email})</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {isAdmin && (
-          <section>
-            <h2 className="mb-4 font-display text-xl font-semibold text-ink">Katalog Buku</h2>
-            <BookManager token={token ?? ""} />
           </section>
         )}
 
