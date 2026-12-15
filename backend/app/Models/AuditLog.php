@@ -17,6 +17,11 @@ class AuditLog extends Model
         return ['meta' => 'array', 'created_at' => 'datetime'];
     }
 
+    public function actor(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(User::class, 'actor_id');
+    }
+
     public static function record(Request $request, string $action, ?string $targetType = null, string|int|null $targetId = null, array $meta = []): void
     {
         static::create([

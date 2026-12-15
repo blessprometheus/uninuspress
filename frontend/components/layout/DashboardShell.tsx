@@ -74,6 +74,17 @@ const NAV: NavItem[] = [
       </svg>
     ),
   },
+  {
+    href: "/dashboard/log",
+    label: "Log Aktivitas",
+    desc: "Riwayat aksi admin",
+    roles: ["ADMIN"],
+    icon: (
+      <svg {...svgProps}>
+        <path d="M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7M3 4v5h5" />
+      </svg>
+    ),
+  },
 ];
 
 const FOCUS =

@@ -14,6 +14,7 @@ import CreateSubmissionForm from "@/components/dashboard/CreateSubmissionForm";
 import UserSubmissionsTable from "@/components/dashboard/UserSubmissionsTable";
 import NotificationsPanel from "@/components/dashboard/NotificationsPanel";
 import SubmissionCard from "@/components/dashboard/SubmissionCard";
+import AdminStats from "@/components/dashboard/AdminStats";
 
 const ROLE_USER = "USER";
 const ROLE_ADMIN = "ADMIN";
@@ -196,6 +197,8 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-4 space-y-10">
+        {isAdmin && <AdminStats token={token ?? ""} version={dataVersion} />}
+
         {isUser && (
           <section className="space-y-4">
             <div className="va-code-card p-4 rounded-lg mb-6 bg-blue-50 border border-blue-200">

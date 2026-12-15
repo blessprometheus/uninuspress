@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Admin\AdminAccountController;
 use App\Http\Controllers\Api\Admin\AdminBookController;
 use App\Http\Controllers\Api\Admin\AdminContentController;
+use App\Http\Controllers\Api\Admin\AdminStatsController;
 use App\Http\Controllers\Api\Admin\AdminSubmissionController;
 use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Auth\AuthController;
@@ -57,6 +58,9 @@ Route::middleware(['auth:sanctum', 'role:ADMIN'])->prefix('admin')->group(functi
     Route::get('pelaksana', [AdminUserController::class, 'indexPelaksana']);
     Route::post('pelaksana', [AdminUserController::class, 'createPelaksana']);
     Route::patch('pelaksana/{user}/toggle-active', [AdminUserController::class, 'toggleActivePelaksana']);
+
+    Route::get('stats', [AdminStatsController::class, 'index']);
+    Route::get('audit-logs', [AdminStatsController::class, 'audit']);
 
     Route::get('users', [AdminAccountController::class, 'index']);
     Route::post('users', [AdminAccountController::class, 'store']);
