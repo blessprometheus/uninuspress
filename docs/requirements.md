@@ -91,3 +91,15 @@ Dokumen readiness hasil sesi grilling sebelum implementasi. Dokumen ini adalah *
   dari dashboard.
 - **2026-09-23 — Publish buku sebelum ISBN terbit.** Lihat revisi poin #19 di
   atas dan ADR-005.
+- **2026-12-15 — Dashboard terpisah & penguncian role (diterapkan).** Admin dan
+  Pelaksana dialihkan otomatis ke `/dashboard` dan tidak melihat halaman publik;
+  USER tetap bebas. Penegakan data tetap di backend. Keamanan tahap 1: rate
+  limiting auth, token kedaluwarsa 12 jam, password min 10 (huruf+angka), header
+  keamanan nginx.
+- **2026-12-15 — Diusulkan, menunggu persetujuan (belum diimplementasi):**
+  1. Admin mengelola konten situs publik (Beranda, Layanan, Kontak, Tentang,
+     Paket Penerbitan, Tim Redaksi) dari dashboard — ADR-006.
+  2. Admin menambah/mengubah/menonaktifkan/menghapus akun USER & PELAKSANA —
+     ADR-007.
+  3. Admin mengatur buku yang tampil di Katalog Buku lewat saklar tampil/sembunyi
+     (`is_published`) di dashboard Katalog Buku — **diterapkan 2026-12-15**.

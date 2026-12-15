@@ -246,6 +246,26 @@ function BookRow({
     }
   }
 
+  async function togglePublished() {
+    const next = !(book.is_published ?? true);
+    setBusy(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const res = await api<BookActionResponse>(`/admin/books/${book.id}`, {
+        method: "PATCH",
+        token,
+        body: { is_published: next },
+      });
+      onUpdated(res.book);
+      setSuccess(next ? "Buku sekarang tampil di Katalog Buku." : "Buku disembunyikan dari Katalog Buku.");
+    } catch (err) {
+      setError(err instanceof ApiError ? firstError(err.errors, err.message) : "Gagal mengubah status tampil.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function uploadCover(file: File) {
     const form = new FormData();
     form.append("cover", file);
@@ -323,6 +343,32 @@ function BookRow({
             </div>
           </div>
         </div>
+        <div className="flex shrink-0 flex-col items-end gap-2">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={book.is_published ?? true}
+            aria-label={`Tampilkan "${book.title}" di Katalog Buku`}
+            disabled={busy}
+            onClick={togglePublished}
+            className={`${BTN_CLS} inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold disabled:opacity-60 ${
+              (book.is_published ?? true) ? "bg-green-100 text-green-800" : "bg-gray-200 text-gray-600"
+            }`}
+          >
+            <span
+              aria-hidden
+              className={`relative h-5 w-9 rounded-full transition-colors ${
+                (book.is_published ?? true) ? "bg-uninus" : "bg-gray-400"
+              }`}
+            >
+              <span
+                className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${
+                  (book.is_published ?? true) ? "left-[18px]" : "left-0.5"
+                }`}
+              />
+            </span>
+            {(book.is_published ?? true) ? "Tampil di katalog" : "Disembunyikan"}
+          </button>
         <button
           type="button"
           disabled={busy}
@@ -331,6 +377,7 @@ function BookRow({
         >
           Hapus
         </button>
+        </div>
       </div>
 
       {error && (
