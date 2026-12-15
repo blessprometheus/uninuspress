@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
 
 class CreatePelaksanaRequest extends FormRequest
 {
@@ -17,7 +18,7 @@ class CreatePelaksanaRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:30'],
-            'password' => ['required', 'string', 'min:8'],
+            'password' => ['required', 'string', Password::min(10)->letters()->numbers()],
         ];
     }
 }

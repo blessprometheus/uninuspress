@@ -15,11 +15,11 @@ Route::get('books', [BookController::class, 'index']);
 Route::get('books/{slug}', [BookController::class, 'show']);
 
 Route::prefix('auth')->group(function (): void {
-    Route::post('register', [AuthController::class, 'register']);
-    Route::post('login', [AuthController::class, 'login']);
+    Route::post('register', [AuthController::class, 'register'])->middleware('throttle:auth-public');
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
 
-    Route::post('forgot-password', [PasswordResetController::class, 'forgot']);
-    Route::post('reset-password', [PasswordResetController::class, 'reset']);
+    Route::post('forgot-password', [PasswordResetController::class, 'forgot'])->middleware('throttle:auth-public');
+    Route::post('reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:auth-public');
 
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('logout', [AuthController::class, 'logout']);

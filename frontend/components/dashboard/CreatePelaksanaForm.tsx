@@ -117,11 +117,11 @@ export default function CreatePelaksanaForm({
               <input
                 type="password"
                 required
-                minLength={8}
+                minLength={10}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className={INPUT_CLS}
-                placeholder="Min. 8 karakter"
+                placeholder="Min. 10 karakter, huruf + angka"
               />
             </div>
             <div className="flex gap-2">

@@ -13,6 +13,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Di belakang nginx: tanpa ini semua request tampak berasal dari IP container
+        // nginx, sehingga rate limit per-IP akan bocor ke semua pengguna.
+        $middleware->trustProxies(at: '*');
+        $middleware->throttleApi();
+
         $middleware->alias([
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
