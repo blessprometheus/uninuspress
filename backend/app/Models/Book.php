@@ -9,7 +9,7 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 /**
- * Buku yang tampil di Toko Buku (landing page publik).
+ * Buku yang tampil di Katalog Buku (landing page publik).
  *
  * Dibuat otomatis dari Submission saat admin mengusulkan naskah ke Perpusnas
  * (lihat SubmissionService::submitToPerpusnas()) — bukan menunggu COMPLETED —

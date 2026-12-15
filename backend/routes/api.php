@@ -10,7 +10,7 @@ use App\Http\Controllers\Api\Executors\ExecutorSubmissionController;
 use App\Http\Controllers\Api\Submissions\UserSubmissionController;
 use Illuminate\Support\Facades\Route;
 
-// Toko Buku (publik)
+// Katalog Buku (publik)
 Route::get('books', [BookController::class, 'index']);
 Route::get('books/{slug}', [BookController::class, 'show']);
 

@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
- * Publish & kelola buku di Toko Buku.
+ * Publish & kelola buku di Katalog Buku.
  *
  * Lihat catatan di App\Models\Book: buku dipublish otomatis saat submission
  * masuk PERPUSNAS_SUBMISSION (sebelum ISBN terbit), lalu admin mengganti
@@ -76,7 +76,7 @@ class BookService
         return $book;
     }
 
-    /** Admin menghapus buku (termasuk cover-nya) dari Toko Buku. */
+    /** Admin menghapus buku (termasuk cover-nya) dari Katalog Buku. */
     public function delete(Book $book): void
     {
         $book->clearMediaCollection(Book::COLLECTION_COVER);

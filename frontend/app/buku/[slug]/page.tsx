@@ -68,7 +68,7 @@ export default function BukuDetailPage() {
           href="/toko-buku"
           className="mt-6 inline-block rounded-full bg-uninus px-5 py-2.5 text-sm font-semibold text-white hover:bg-uninus-dark"
         >
-          Kembali ke Toko Buku
+          Kembali ke Katalog Buku
         </Link>
       </div>
     );
@@ -80,7 +80,7 @@ export default function BukuDetailPage() {
 
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <Link href="/toko-buku" className="text-sm font-semibold text-uninus hover:underline">
-          &larr; Kembali ke Toko Buku
+          &larr; Kembali ke Katalog Buku
         </Link>
 
         <div className="mt-6 grid gap-10 md:grid-cols-[280px_1fr]">

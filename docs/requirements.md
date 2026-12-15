@@ -49,14 +49,14 @@ Dokumen readiness hasil sesi grilling sebelum implementasi. Dokumen ini adalah *
 17. Perkiraan skala awal: ~100 user.
 18. Akses file privat: pemilik pengajuan, admin, dan pelaksana yang ditugaskan.
 19. ~~Buku dipublish ke landing page setelah `COMPLETED`, data diinput manual oleh admin.~~
-    **Direvisi (2026-09-23, lihat ADR-005):** buku tampil di Toko Buku sejak
+    **Direvisi (2026-09-23, lihat ADR-005):** buku tampil di Katalog Buku sejak
     admin mengusulkan ke Perpusnas (`PERPUSNAS_SUBMISSION`), bukan menunggu
     `COMPLETED` — karena daftar pengajuan ISBN ke Perpusnas mengharuskan
     pencantuman link buku. Data diambil otomatis dari submission (judul,
     penulis, sinopsis, kategori, cover depan sebagai cover sementara). Admin
     mengganti cover dengan versi ber-ISBN + mengisi nomor ISBN setelah nomor
-    terbit dari Perpusnas (dashboard admin → Toko Buku).
-20. Menu Toko Buku = daftar buku terpublish, tanpa pembayaran online di rilis pertama.
+    terbit dari Perpusnas (dashboard admin → Katalog Buku).
+20. Menu Katalog Buku = daftar buku terpublish, tanpa pembayaran online di rilis pertama.
 21. Brand: logo UNINUS akan dimasukkan user ke folder; warna landing page mengikuti uninus.ac.id; konten disiapkan sebagai draft oleh tim teknis lalu direvisi user.
 
 ### Fase 8 — Milestone

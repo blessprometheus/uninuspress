@@ -85,4 +85,4 @@ Status tampil ke user menggunakan bahasa sederhana (mis. `ADMIN_REVIEW` → "Sed
 ## Referensi Website
 
 - Referensi utama: **https://press.unpad.ac.id/** — hanya **output visual/penampilan**-nya yang ditiru untuk landing page press.uninus.ac.id, bukan struktur/internal sistemnya.
-- Target konten landing page (mengikuti referensi): Beranda (hero, layanan, CTA pengajuan naskah), Tentang Kami, Layanan Penerbitan Buku, Paket Penerbitan, Toko Buku, Kontak, Registrasi/Login pengguna.
+- Target konten landing page (mengikuti referensi): Beranda (hero, layanan, CTA pengajuan naskah), Tentang Kami, Layanan Penerbitan Buku, Paket Penerbitan, Katalog Buku, Kontak, Registrasi/Login pengguna.

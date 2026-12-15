@@ -269,7 +269,7 @@ function BookRow({
   }
 
   async function handleDelete() {
-    if (!confirm(`Hapus buku "${book.title}" dari Toko Buku? Tindakan ini tidak bisa dibatalkan.`)) {
+    if (!confirm(`Hapus buku "${book.title}" dari Katalog Buku? Tindakan ini tidak bisa dibatalkan.`)) {
       return;
     }
     setBusy(true);
@@ -484,7 +484,7 @@ export default function BookManager({ token }: BookManagerProps) {
 
       {books.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
-          Belum ada buku di Toko Buku.
+          Belum ada buku di Katalog Buku.
         </div>
       ) : (
         <div className="space-y-3">

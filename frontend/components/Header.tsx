@@ -10,7 +10,7 @@ const navItems = [
   { href: "/tentang", label: "Tentang" },
   { href: "/layanan", label: "Layanan" },
   { href: "/#paket-penerbitan", label: "Paket" },
-  { href: "/toko-buku", label: "Toko Buku" },
+  { href: "/toko-buku", label: "Katalog Buku" },
   { href: "/kontak", label: "Kontak" },
 ];
 

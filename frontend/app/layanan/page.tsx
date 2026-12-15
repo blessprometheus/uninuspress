@@ -14,7 +14,7 @@ const steps = [
   { no: "02", title: "Verifikasi Dokumen", desc: "Admin memverifikasi kelengkapan dan kesesuaian dokumen. Jika ada yang kurang, Anda akan diminta memperbaiki." },
   { no: "03", title: "Review & Layouting", desc: "Pelaksana meninjau naskah dan melakukan proses layouting hingga menghasilkan PDF dan Word final." },
   { no: "04", title: "Pengusulan Perpusnas", desc: "Hasil layout diajukan ke Perpustakaan Nasional untuk mendapatkan ISBN dan identitas katalog." },
-  { no: "05", title: "Penerbitan", desc: "PDF hasil resmi diunggah, Anda dapat mengunduhnya, dan buku dapat dipajang di Toko Buku kami." },
+  { no: "05", title: "Penerbitan", desc: "PDF hasil resmi diunggah, Anda dapat mengunduhnya, dan buku dapat dipajang di Katalog Buku kami." },
 ];
 
 const requirements = [

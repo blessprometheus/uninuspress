@@ -46,7 +46,7 @@ export default function TokoBukuPage() {
   return (
     <>
       <PageHero
-        title="Toko Buku"
+        title="Katalog Buku"
         subtitle="Koleksi buku terbitan UNINUS Press dari para penulis terbaik."
       />
 

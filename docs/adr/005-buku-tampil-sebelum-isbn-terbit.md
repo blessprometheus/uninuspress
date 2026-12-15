@@ -1,4 +1,4 @@
-# ADR-005: Buku Tampil di Toko Buku Sejak Diusulkan ke Perpusnas (Sebelum ISBN Terbit)
+# ADR-005: Buku Tampil di Katalog Buku Sejak Diusulkan ke Perpusnas (Sebelum ISBN Terbit)
 
 **Status:** Accepted
 **Date:** 2026-09-23
@@ -11,7 +11,7 @@ daftar pengajuan — link ini harus sudah ada sebelum ISBN terbit, bukan
 setelahnya. Proses penomoran oleh Perpusnas bisa memakan waktu ±1 bulan.
 
 ## Decision
-- Buku otomatis dibuat & dipublish ke Toko Buku pada saat admin mengusulkan
+- Buku otomatis dibuat & dipublish ke Katalog Buku pada saat admin mengusulkan
   pengajuan ke Perpusnas (transisi `LAYOUT_COMPLETED` → `PERPUSNAS_SUBMISSION`,
   lihat `SubmissionService::submitToPerpusnas()`), bukan menunggu `COMPLETED`.
 - Data buku (judul, penulis, sinopsis, kategori) diambil otomatis dari data
@@ -21,14 +21,14 @@ setelahnya. Proses penomoran oleh Perpusnas bisa memakan waktu ±1 bulan.
   `WAITING_PERPUSNAS`/`PERPUSNAS_RESULT_RECEIVED`, tapi tidak dikunci ke stage
   tertentu — kapan pun admin sudah punya nomornya), admin mengisi field `isbn`
   dan mengunggah cover pengganti (yang sudah mencantumkan ISBN) lewat dashboard
-  admin → Toko Buku (`PATCH /admin/books/{book}`, `POST /admin/books/{book}/cover`).
+  admin → Katalog Buku (`PATCH /admin/books/{book}`, `POST /admin/books/{book}/cover`).
 - Model `Book` terpisah dari `Submission` (relasi `submission_id`, satu buku
   per submission) — bukan menambah field ke `Submission` — supaya siklus hidup
   publikasi (bisa diedit ulang, unpublish, dsb.) tidak bercampur dengan alur
   workflow pengajuan yang sudah baku.
 
 ## Consequences
-- Toko Buku publik bisa menampilkan buku yang belum final (cover sementara,
+- Katalog Buku publik bisa menampilkan buku yang belum final (cover sementara,
   ISBN kosong). Frontend menampilkan badge "Proses Penomoran ISBN" selama
   `isbn` masih kosong agar pengunjung tidak salah paham bahwa buku sudah final.
 - Admin punya kontrol manual kapan mengganti cover + isi ISBN — tidak terikat

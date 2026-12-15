@@ -338,7 +338,7 @@ export default function DashboardPage() {
 
         {isAdmin && (
           <section>
-            <h2 className="mb-4 font-display text-xl font-semibold text-ink">Toko Buku</h2>
+            <h2 className="mb-4 font-display text-xl font-semibold text-ink">Katalog Buku</h2>
             <BookManager token={token ?? ""} />
           </section>
         )}

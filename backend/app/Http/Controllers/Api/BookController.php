@@ -8,7 +8,7 @@ use App\Models\Book;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Endpoint publik Toko Buku.
+ * Endpoint publik Katalog Buku.
  */
 class BookController extends Controller
 {

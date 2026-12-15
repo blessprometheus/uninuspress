@@ -4,7 +4,7 @@ import Image from "next/image";
 const quickLinks = [
   { href: "/tentang", label: "Tentang Kami" },
   { href: "/layanan", label: "Layanan Penerbitan" },
-  { href: "/toko-buku", label: "Toko Buku" },
+  { href: "/toko-buku", label: "Katalog Buku" },
   { href: "/kontak", label: "Kontak" },
   { href: "/daftar", label: "Daftar" },
   { href: "/masuk", label: "Masuk" },

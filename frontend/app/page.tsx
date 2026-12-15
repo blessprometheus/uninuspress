@@ -87,7 +87,7 @@ const packages = [
       "Semua fitur Dasar",
       "Desain sampul depan & belakang",
       "Editing & proofreading",
-      "Distribusi ke Toko Buku",
+      "Distribusi ke Katalog Buku",
     ],
     highlight: true,
   },

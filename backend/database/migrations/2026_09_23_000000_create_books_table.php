@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('synopsis')->nullable();
             $table->string('category')->nullable();
 
-            // ISBN belum tentu ada saat pertama kali dipublish ke Toko Buku
+            // ISBN belum tentu ada saat pertama kali dipublish ke Katalog Buku
             // (buku tampil dulu selama proses penomoran di Perpusnas).
             $table->string('isbn')->nullable();
             $table->unsignedBigInteger('price')->nullable();

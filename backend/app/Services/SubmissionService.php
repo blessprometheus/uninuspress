@@ -567,7 +567,7 @@ class SubmissionService
             $note
         );
 
-        // Buku tampil di Toko Buku sejak diusulkan ke Perpusnas — bukan menunggu
+        // Buku tampil di Katalog Buku sejak diusulkan ke Perpusnas — bukan menunggu
         // COMPLETED — karena daftar pengajuan ISBN mengharuskan link buku sudah ada.
         // Cover diganti ke versi ber-ISBN oleh admin setelah nomor ISBN terbit.
         $this->books->publishFromSubmission($submission);
