@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\AdminAccountController;
 use App\Http\Controllers\Api\Admin\AdminBookController;
 use App\Http\Controllers\Api\Admin\AdminSubmissionController;
 use App\Http\Controllers\Api\Admin\AdminUserController;
@@ -53,6 +54,11 @@ Route::middleware(['auth:sanctum', 'role:ADMIN'])->prefix('admin')->group(functi
     Route::get('pelaksana', [AdminUserController::class, 'indexPelaksana']);
     Route::post('pelaksana', [AdminUserController::class, 'createPelaksana']);
     Route::patch('pelaksana/{user}/toggle-active', [AdminUserController::class, 'toggleActivePelaksana']);
+
+    Route::get('users', [AdminAccountController::class, 'index']);
+    Route::post('users', [AdminAccountController::class, 'store']);
+    Route::patch('users/{user}', [AdminAccountController::class, 'update']);
+    Route::delete('users/{user}', [AdminAccountController::class, 'destroy']);
 
     Route::get('books', [AdminBookController::class, 'index']);
     Route::post('books', [AdminBookController::class, 'store']);

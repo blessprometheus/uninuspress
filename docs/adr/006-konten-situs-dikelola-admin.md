@@ -1,6 +1,6 @@
 # ADR-006: Konten Situs Publik Dikelola Admin dari Dashboard
 
-**Status:** Proposed (menunggu persetujuan)
+**Status:** Accepted (2026-12-15)
 **Date:** 2026-12-15
 
 ## Context
@@ -23,8 +23,8 @@ ini untuk role **ADMIN** yang sudah ada.
 - Frontend publik mengambil konten dari API dan **selalu punya fallback ke
   teks bawaan** (isi hardcoded saat ini) agar situs tidak kosong bila API
   gagal atau konten belum diisi.
-- Riwayat perubahan: `updated_by` + `updated_at` pada tiap konten. Tabel
-  revisi/rollback **tidak** dibuat kecuali disetujui (lihat pertanyaan terbuka).
+- Riwayat perubahan: `updated_by` + `updated_at` pada tiap konten. Tidak ada
+  tabel revisi/rollback (diputuskan pemilik); tersedia tombol reset ke teks bawaan per bagian.
 
 ## Consequences
 - Admin bisa mengubah teks tanpa deploy; konten yang sudah diubah tidak

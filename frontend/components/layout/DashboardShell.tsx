@@ -52,9 +52,9 @@ const NAV: NavItem[] = [
     ),
   },
   {
-    href: "/dashboard/pelaksana",
-    label: "Pelaksana",
-    desc: "Akun & penugasan",
+    href: "/dashboard/pengguna",
+    label: "Pengguna",
+    desc: "Akun penulis, pelaksana, admin",
     roles: ["ADMIN"],
     icon: (
       <svg {...svgProps}>

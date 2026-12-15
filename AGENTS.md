@@ -56,7 +56,7 @@ Status tampil ke user menggunakan bahasa sederhana (mis. `ADMIN_REVIEW` → "Sed
 
 ### Konsep Penting
 - Pisahkan `current_stage`, `current_status`, `assigned_executor_id`, `submitted_at`, `completed_at` — jangan satukan dalam satu field status.
-- Setiap perubahan status tercatat dalam history/audit trail (siapa, apa, dari status, ke status, catatan, waktu). History tidak boleh dihapus.
+- Setiap perubahan status tercatat dalam history/audit trail (siapa, apa, dari status, ke status, catatan, waktu). History tidak boleh dihapus. **Pengecualian (keputusan pemilik 2026-12-15, ADR-007):** saat admin menghapus permanen akun USER, pengajuan beserta riwayatnya ikut terhapus.
 - Dokumen revisi memakai **versioning** (mis. `synopsis_v1`, `manuscript_v2`, dst) — jangan menimpa versi lama.
 - Notifikasi di tahap awal cukup notification center di dashboard; email/WhatsApp bisa ditambahkan kemudian.
 
