@@ -124,7 +124,7 @@ class Submission extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         foreach (self::documentCollections() as $collection) {
-            $this->addMediaCollection($collection);
+            $this->addMediaCollection($collection)->useDisk(config('filesystems.private_media_disk'));
         }
     }
 
