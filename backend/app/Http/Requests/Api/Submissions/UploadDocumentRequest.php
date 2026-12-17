@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\Submissions;
 
+use App\Models\Submission;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UploadDocumentRequest extends FormRequest
@@ -13,20 +14,19 @@ class UploadDocumentRequest extends FormRequest
 
     public function rules(): array
     {
-        // Batas di-enforce per koleksi di SubmissionService.
+        $file = ['required', 'file'];
+
+        // Lampiran Form ISBN: PDF/DOC/DOCX, maks 10 MB. Koleksi lama tidak diubah.
+        if (in_array($this->input('collection'), Submission::isbnAttachmentCollections(), true)) {
+            $file = ['required', 'file', 'mimes:pdf,doc,docx', 'max:10240'];
+        }
+
         return [
-            'file' => ['required', 'file'],
+            'file' => $file,
             'collection' => [
                 'required',
                 'string',
-                'in:'.implode(',', [
-                    \App\Models\Submission::COLLECTION_SYNOPSIS,
-                    \App\Models\Submission::COLLECTION_MANUSCRIPT,
-                    \App\Models\Submission::COLLECTION_COVER_FRONT,
-                    \App\Models\Submission::COLLECTION_COVER_BACK,
-                    \App\Models\Submission::COLLECTION_PAYMENT_RECEIPT,
-                    \App\Models\Submission::COLLECTION_PLAGIARISM,
-                ]),
+                'in:'.implode(',', Submission::requiredUserDocumentCollections()),
             ],
         ];
     }
@@ -36,6 +36,8 @@ class UploadDocumentRequest extends FormRequest
         return [
             'collection.in' => 'Jenis dokumen tidak valid.',
             'file.required' => 'File wajib diunggah.',
+            'file.mimes' => 'Format file harus PDF, DOC, atau DOCX.',
+            'file.max' => 'Ukuran file maksimal 10 MB.',
         ];
     }
 }

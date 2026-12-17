@@ -51,12 +51,42 @@
             <td>{{ $submission->title }}</td>
         </tr>
         <tr>
-            <td class="label">Nama Penulis</td>
+            <td class="label">Kepengarangan (Penulis/Editor)</td>
             <td>{{ $submission->author_name }}</td>
         </tr>
         <tr>
-            <td class="label">Kategori</td>
-            <td>{{ $submission->category ?? '-' }}</td>
+            <td class="label">Kelompok Pembaca</td>
+            <td>{{ $submission->reader_group ?: '-' }}</td>
+        </tr>
+        <tr>
+            <td class="label">Jenis Pustaka</td>
+            <td>{{ match ($submission->book_type) { 'FIKSI' => 'Fiksi', 'NON_FIKSI' => 'Non Fiksi', default => '-' } }}</td>
+        </tr>
+        <tr>
+            <td class="label">Perkiraan Terbit</td>
+            <td>
+                @if($submission->expected_month && $submission->expected_year)
+                    {{ \Carbon\Carbon::create($submission->expected_year, $submission->expected_month, 1)->translatedFormat('F Y') }}
+                @else
+                    -
+                @endif
+            </td>
+        </tr>
+        <tr>
+            <td class="label">Jumlah Halaman</td>
+            <td>{{ $submission->page_count ?: '-' }}</td>
+        </tr>
+        <tr>
+            <td class="label">Tinggi Buku</td>
+            <td>{{ $submission->book_height ?: '-' }}</td>
+        </tr>
+        <tr>
+            <td class="label">Edisi</td>
+            <td>{{ $submission->edition ?: '-' }}</td>
+        </tr>
+        <tr>
+            <td class="label">Seri</td>
+            <td>{{ $submission->series ?: '-' }}</td>
         </tr>
         <tr>
             <td class="label">Status Saat Ini</td>
@@ -68,7 +98,7 @@
         </tr>
         @if($submission->synopsis)
         <tr>
-            <td class="label">Sinopsis</td>
+            <td class="label">Deskripsi / Abstrak</td>
             <td>{{ \Illuminate\Support\Str::limit($submission->synopsis, 400) }}</td>
         </tr>
         @endif
@@ -89,10 +119,17 @@
                 $labels = [
                     'synopsis' => 'Sinopsis',
                     'manuscript' => 'Naskah (Word/PDF)',
-                    'cover_front' => 'Cover Depan',
+                    'cover_front' => 'Cover Buku (Depan)',
                     'cover_back' => 'Cover Belakang',
-                    'payment_receipt' => 'Kwitansi Lunas Keuangan',
+                    'payment_receipt' => 'Bukti Pembayaran / Kwitansi Lunas',
                     'plagiarism_check' => 'Bukti Cek Plagiasi',
+                    'isbn_request_letter' => 'Surat Permohonan ISBN',
+                    'originality_letter' => 'Surat Keaslian Karya',
+                    'title_page' => 'Halaman Judul',
+                    'title_page_back' => 'Halaman Balik Judul',
+                    'foreword' => 'Kata Pengantar',
+                    'table_of_contents' => 'Daftar Isi',
+                    'dummy_file' => 'File Dummy (sesuai template)',
                 ];
                 $i = 1;
             @endphp

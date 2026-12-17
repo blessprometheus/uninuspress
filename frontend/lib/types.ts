@@ -38,6 +38,13 @@ export interface Documents {
   cover_back: MediaItem[];
   payment_receipt: MediaItem[];
   plagiarism_check: MediaItem[];
+  isbn_request_letter: MediaItem[];
+  originality_letter: MediaItem[];
+  title_page: MediaItem[];
+  title_page_back: MediaItem[];
+  foreword: MediaItem[];
+  table_of_contents: MediaItem[];
+  dummy_file: MediaItem[];
   layout_pdf: MediaItem[];
   final_word: MediaItem[];
   perpusnas_result_pdf: MediaItem[];
@@ -68,6 +75,14 @@ export interface Submission {
   synopsis: string | null;
   category: string;
   va_number: string | null;
+  reader_group: string | null;
+  book_type: "FIKSI" | "NON_FIKSI" | null;
+  expected_month: number | null;
+  expected_year: number | null;
+  page_count: number | null;
+  book_height: string | null;
+  edition: string | null;
+  series: string | null;
   current_stage: string;
   current_status: string;
   submitted_at: string | null;
@@ -211,6 +226,13 @@ export const USER_COLLECTIONS = [
   'cover_back',
   'payment_receipt',
   'plagiarism_check',
+  'isbn_request_letter',
+  'originality_letter',
+  'title_page',
+  'title_page_back',
+  'foreword',
+  'table_of_contents',
+  'dummy_file',
 ] as const;
 
 /** Koleksi dokumen hasil kerja. */

@@ -30,6 +30,14 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
     'submitted_at',
     'completed_at',
     'va_number',
+    'reader_group',
+    'book_type',
+    'expected_month',
+    'expected_year',
+    'page_count',
+    'book_height',
+    'edition',
+    'series',
 ])]
 class Submission extends Model implements HasMedia
 {
@@ -42,6 +50,29 @@ class Submission extends Model implements HasMedia
     public const string COLLECTION_COVER_BACK = 'cover_back';
     public const string COLLECTION_PAYMENT_RECEIPT = 'payment_receipt';
     public const string COLLECTION_PLAGIARISM = 'plagiarism_check';
+
+    /** Lampiran Form Pengajuan ISBN (2026-12-17). Cover buku = cover_front, bukti pembayaran = payment_receipt. */
+    public const string COLLECTION_ISBN_REQUEST_LETTER = 'isbn_request_letter';
+    public const string COLLECTION_ORIGINALITY_LETTER = 'originality_letter';
+    public const string COLLECTION_TITLE_PAGE = 'title_page';
+    public const string COLLECTION_TITLE_PAGE_BACK = 'title_page_back';
+    public const string COLLECTION_FOREWORD = 'foreword';
+    public const string COLLECTION_TABLE_OF_CONTENTS = 'table_of_contents';
+    public const string COLLECTION_DUMMY_FILE = 'dummy_file';
+
+    /** Lampiran ISBN baru (format PDF/DOC/DOCX, maks 10 MB). */
+    public static function isbnAttachmentCollections(): array
+    {
+        return [
+            self::COLLECTION_ISBN_REQUEST_LETTER,
+            self::COLLECTION_ORIGINALITY_LETTER,
+            self::COLLECTION_TITLE_PAGE,
+            self::COLLECTION_TITLE_PAGE_BACK,
+            self::COLLECTION_FOREWORD,
+            self::COLLECTION_TABLE_OF_CONTENTS,
+            self::COLLECTION_DUMMY_FILE,
+        ];
+    }
 
     /** Koleksi dokumen hasil kerja pelaksana / hasil Perpusnas. */
     public const string COLLECTION_LAYOUT_PDF = 'layout_pdf';
@@ -65,6 +96,7 @@ class Submission extends Model implements HasMedia
             self::COLLECTION_COVER_BACK,
             self::COLLECTION_PAYMENT_RECEIPT,
             self::COLLECTION_PLAGIARISM,
+            ...self::isbnAttachmentCollections(),
         ];
     }
 
@@ -138,6 +170,7 @@ class Submission extends Model implements HasMedia
             self::COLLECTION_COVER_BACK,
             self::COLLECTION_PAYMENT_RECEIPT,
             self::COLLECTION_PLAGIARISM,
+            ...self::isbnAttachmentCollections(),
             self::COLLECTION_LAYOUT_PDF,
             self::COLLECTION_FINAL_WORD,
             self::COLLECTION_PERPUSNAS_RESULT,

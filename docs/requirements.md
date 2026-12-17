@@ -103,3 +103,19 @@ Dokumen readiness hasil sesi grilling sebelum implementasi. Dokumen ini adalah *
      ADMIN (hapus permanen) — ADR-007.
   3. Admin mengatur buku yang tampil di Katalog Buku lewat saklar tampil/sembunyi
      (`is_published`) di dashboard Katalog Buku — **diterapkan 2026-12-15**.
+- **2026-12-17 — Form Pengajuan ISBN (catatan tulisan tangan pemilik).** Form
+  pengajuan user diubah mengikuti formulir ISBN:
+  - Isian: Judul* , Kepengarangan/Penulis/Editor* (wajib); Kelompok pembaca, Jenis
+    pustaka (Fiksi/Non Fiksi), Perkiraan terbit (bulan+tahun), Deskripsi/abstrak,
+    Jumlah halaman, Tinggi buku (default UNESCO 15,5 x 23 cm), Edisi & Seri (jika ada).
+  - Lampiran **ditambahkan** ke dokumen lama (keputusan pemilik): Surat Permohonan ISBN,
+    Surat Keaslian Karya, Halaman Judul, Halaman Balik Judul, Kata Pengantar, Daftar Isi,
+    File Dummy sesuai template (PDF/DOC/DOCX, maks 10 MB). "Cover buku" = Cover Depan,
+    "Bukti pembayaran" = Kwitansi yang sudah ada. Seluruh 13 dokumen wajib lengkap saat
+    submit pertama (satu daftar: `Submission::requiredUserDocumentCollections()`).
+  - Template Surat Permohonan ISBN, Surat Keaslian Karya, dan File Dummy disediakan
+    untuk diunduh user — **file template menunggu dari pemilik** (`DOC_TEMPLATES` di
+    `frontend/lib/documents.ts`).
+  - Biaya Virtual Account: Bank Muamalat a.n. UNINUS Press, **Rp 1.000.000**.
+  - Belum diverifikasi ke Perpusnas: pilihan resmi "Kelompok pembaca" dan format
+    "Tinggi buku" (sementara saran bebas + datalist).

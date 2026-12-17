@@ -8,6 +8,7 @@ import type {
   SubmissionActionResponse,
 } from "@/lib/types";
 import { STAGES } from "@/lib/types";
+import { COLLECTION_LABELS } from "@/lib/documents";
 
 interface SubmissionCardProps {
   submission: Submission;
@@ -23,18 +24,6 @@ const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-uninus focus-visible:ring-offset-2";
 const BTN_BASE = `inline-flex min-h-[44px] items-center justify-center whitespace-nowrap ${FOCUS_RING}`;
 
-const COLLECTION_LABELS: Record<string, string> = {
-  synopsis: "Sinopsis",
-  manuscript: "Naskah Word",
-  cover_front: "Cover Depan",
-  cover_back: "Cover Belakang",
-  payment_receipt: "Kwitansi Lunas Keuangan",
-  plagiarism_check: "Bukti Cek Plagiasi",
-  layout_pdf: "PDF Layout",
-  final_word: "Word Final",
-  perpusnas_result_pdf: "PDF Hasil Perpusnas",
-  submission_receipt: "Bukti Pengajuan (PDF)",
-};
 
 function formatDate(iso?: string | null): string {
   if (!iso) return "-";

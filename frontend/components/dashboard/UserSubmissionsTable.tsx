@@ -5,40 +5,24 @@ import { api, ApiError, downloadFile, openFileInNewTab, firstError } from "@/lib
 import type { Submission, SubmissionActionResponse } from "@/lib/types";
 import { STAGES } from "@/lib/types";
 import {
+  COLLECTION_LABELS,
+  DOC_META,
+  DOC_TEMPLATES,
+  USER_DOC_ORDER,
+} from "@/lib/documents";
+import {
   actionLabel,
   STATUS_TONE_CLASSES,
   statusText,
   statusTone,
 } from "@/lib/labels";
 
-const COLLECTION_LABELS: Record<string, string> = {
-  synopsis: "Sinopsis",
-  manuscript: "Naskah Word",
-  cover_front: "Cover Depan",
-  cover_back: "Cover Belakang",
-  payment_receipt: "Kwitansi Lunas Keuangan",
-  plagiarism_check: "Bukti Cek Plagiasi",
-  submission_receipt: "Bukti Pengajuan (PDF)",
-};
+const USER_COLLECTIONS = USER_DOC_ORDER;
 
-const USER_COLLECTIONS = [
-  "synopsis",
-  "manuscript",
-  "cover_front",
-  "cover_back",
-  "payment_receipt",
-  "plagiarism_check",
+const MONTHS = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
 ];
-
-/** Ketentuan file per dokumen (docs/requirements.md #6). */
-const DOC_META: Record<string, { note: string; accept: string }> = {
-  synopsis: { note: "DOC/PDF, maks 10 MB", accept: ".doc,.docx,.pdf" },
-  manuscript: { note: "DOCX/DOC, maks 20 MB", accept: ".doc,.docx" },
-  cover_front: { note: "JPG/PNG, maks 5 MB", accept: ".jpg,.jpeg,.png" },
-  cover_back: { note: "JPG/PNG, maks 5 MB", accept: ".jpg,.jpeg,.png" },
-  payment_receipt: { note: "JPG/PNG, maks 5 MB", accept: ".jpg,.jpeg,.png" },
-  plagiarism_check: { note: "PDF", accept: ".pdf" },
-};
 
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-uninus focus-visible:ring-offset-2";
@@ -349,6 +333,20 @@ export default function UserSubmissionsTable({
                                   <p className="text-xs text-gray-500">
                                     {DOC_META[key]?.note}
                                   </p>
+                                  {key in DOC_TEMPLATES &&
+                                    (DOC_TEMPLATES[key].url ? (
+                                      <a
+                                        href={DOC_TEMPLATES[key].url ?? undefined}
+                                        download
+                                        className="text-xs font-semibold text-uninus underline-offset-2 hover:underline"
+                                      >
+                                        Unduh template
+                                      </a>
+                                    ) : (
+                                      <p className="text-xs italic text-gray-400">
+                                        Template menyusul
+                                      </p>
+                                    ))}
                                   {(s.documents?.[
                                     key as keyof typeof s.documents
                                   ]?.length ?? 0) > 0 ? (
@@ -403,6 +401,37 @@ export default function UserSubmissionsTable({
                       )}
 
                       <div className="space-y-1 text-sm text-gray-600">
+                        <dl className="grid gap-x-6 gap-y-1 rounded-lg border border-gray-200 bg-white p-3 text-xs sm:grid-cols-2">
+                          {[
+                            ["Kepengarangan", s.author_name],
+                            ["Kelompok pembaca", s.reader_group],
+                            [
+                              "Jenis pustaka",
+                              s.book_type === "FIKSI"
+                                ? "Fiksi"
+                                : s.book_type === "NON_FIKSI"
+                                  ? "Non Fiksi"
+                                  : null,
+                            ],
+                            [
+                              "Perkiraan terbit",
+                              s.expected_month && s.expected_year
+                                ? `${MONTHS[s.expected_month - 1]} ${s.expected_year}`
+                                : null,
+                            ],
+                            ["Jumlah halaman", s.page_count],
+                            ["Tinggi buku", s.book_height],
+                            ["Edisi", s.edition],
+                            ["Seri", s.series],
+                          ].map(([label, value]) => (
+                            <div key={label as string} className="flex gap-2">
+                              <dt className="w-32 flex-shrink-0 font-semibold text-gray-700">
+                                {label}
+                              </dt>
+                              <dd>{value || "-"}</dd>
+                            </div>
+                          ))}
+                        </dl>
                         {s.synopsis && (
                           <p className="leading-relaxed">{s.synopsis}</p>
                         )}

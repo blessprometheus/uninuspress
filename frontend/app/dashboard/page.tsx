@@ -214,7 +214,7 @@ export default function DashboardPage() {
               <div className="mt-3 text-xs">
                 <p className="text-blue-600 mb-1">Bank: Bank Muamalat</p>
                 <p className="text-blue-600">Atas Nama: UNINUS Press</p>
-                <p className="text-blue-600">Jumlah: Rp 500.000</p>
+                <p className="text-blue-600">Jumlah: Rp 1.000.000</p>
               </div>
               
               <p className="mt-3 text-xs text-gray-500">

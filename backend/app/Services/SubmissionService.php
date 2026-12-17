@@ -80,6 +80,14 @@ class SubmissionService
                 'author_name' => $data['author_name'] ?? $user->name,
                 'synopsis' => $data['synopsis'] ?? null,
                 'category' => $data['category'] ?? Submission::CATEGORY_BOOK,
+                'reader_group' => $data['reader_group'] ?? null,
+                'book_type' => $data['book_type'] ?? null,
+                'expected_month' => $data['expected_month'] ?? null,
+                'expected_year' => $data['expected_year'] ?? null,
+                'page_count' => $data['page_count'] ?? null,
+                'book_height' => $data['book_height'] ?? null,
+                'edition' => $data['edition'] ?? null,
+                'series' => $data['series'] ?? null,
                 'current_stage' => Submission::STAGE_DRAFT,
             ]);
 
@@ -176,7 +184,7 @@ class SubmissionService
 
     /**
      * Submit pengajuan: DRAFT / NEEDS_USER_REVISION_* → SUBMITTED.
-     * Validasi 6 dokumen wajib ada.
+     * Validasi seluruh dokumen wajib user ada (lihat requiredUserDocumentCollections).
      */
     public function submit(Submission $submission, User $user): Submission
     {
